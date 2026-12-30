@@ -1,0 +1,7 @@
+services:
+  primary:
+    ports:
+      - "127.0.0.1::3306"
+  replica:
+    ports:
+      - "127.0.0.1::3306"
