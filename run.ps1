@@ -56,6 +56,14 @@ function Invoke-Trial([string]$Label,[int]$Count,[string]$Path,[int]$Batch,[stri
  if($rc){throw "Trial failed $Label"}
  & $exe verify $out
  Assert-Native
+ if($Engine -eq 'mysql'){
+ $audit=Get-Content -Raw sql/audit.sql
+ $source=@(Invoke-RootQuery $audit primary)
+ $copy=@(Invoke-RootQuery $audit replica)
+ $source | Set-Content "$out/primary-audit.tsv"
+ $copy | Set-Content "$out/replica-audit.tsv"
+ if($source.Count -ne 9 -or ($source -join "`n") -cne ($copy -join "`n") -or $source[7] -ne "wrong_balance`t0"){throw "Independent audit failed $Label"}
+ }
  }finally{
  if($up -and $env:COMPOSE_PROJECT_NAME -eq $project -and $project -match '^settlement-[a-f0-9]{32}$'){
  docker compose -p $project down -v

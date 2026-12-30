@@ -1,0 +1,10 @@
+USE ops_lab;
+SELECT 'phase',phase,active_run FROM st_run JOIN st_publication ON season=1 WHERE run_id=1;
+SELECT 'input',COUNT(*),COALESCE(SUM(score),0) FROM st_input;
+SELECT 'candidate',COUNT(*),COALESCE(SUM(amount),0) FROM st_candidate WHERE run_id=1;
+SELECT 'result',COUNT(*),COALESCE(SUM(amount),0) FROM st_result WHERE run_id=1;
+SELECT 'chunks',COUNT(*),COALESCE(SUM(done),0) FROM st_chunk;
+SELECT 'ledger',COUNT(*),COALESCE(SUM(delta),0) FROM payout_ledger WHERE account_id>=1000000;
+SELECT 'accounts',COUNT(*),COALESCE(SUM(balance-1000),0) FROM accounts WHERE account_id>=1000000;
+SELECT 'wrong_balance',COUNT(*) FROM accounts a LEFT JOIN payout_ledger l ON l.account_id=a.account_id WHERE a.account_id>=1000000 AND a.balance<>1000+COALESCE(l.delta,0);
+SELECT 'activity',COUNT(*),COALESCE(SUM(counter),0) FROM st_activity;
