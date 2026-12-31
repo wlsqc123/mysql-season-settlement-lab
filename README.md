@@ -1,11 +1,21 @@
-# 시즌 정산 실험 실행 안내
+# MySQL 시즌 정산 실험
 
-기존 mysql-ops-lab 아래 settlement에서 실행한다. Windows PowerShell 7, Go 1.20 이상, Python 3.10 이상을 사용한다. MySQL 경로는 Linux 컨테이너용 Docker Compose와 mysql:8.4 이미지가 필요하다. 빌드에 필요한 Go MySQL 드라이버 v1.7.1 소스와 라이선스를 go/vendor에 포함했다.
+**100건씩 커밋하는 정산 작업이 중간에 끊기면 어디서 다시 시작해야 할까?** Go 작업자를 커밋 전후에 강제 종료하고, 재시작 후 MySQL Primary와 Replica에서 순위·보상·지급 원장·잔액을 대조한다.
+
+## MySQL 8.4.13 실측
+
+203건 중 두 번째 구간의 커밋 직전에는 100행이 남아 103행을 추가했다. 커밋 직후에는 200행이 남아 3행만 추가했다. 첫 지급 직후 중단한 경우에는 같은 요청 키로 재시도해 중복 지급을 막았다. DB 서버 장애와 외부 우편 전달은 시험 범위에서 제외했다.
+
+10만 건 첫 비교에서 100건 단위와 1,000건 단위의 공개 시간은 각각 23.36초와 4.44초였다. 정산 중 일반 쓰기 p95는 32.4ms와 37.7ms였다. 조건별 5회 반복 계획 중 1~2회만 측정한 중간 결과다. 성능 시험은 지급 단계 전에 종료한다.
+
+[장애 시험 18회](results/faults.csv) · [진단 및 성능 시험 9회](results/mysql.csv) · [요청별 지연 분포 요약](results/latency.csv) · [격리 수준 및 잠금 관측](results/visibility-locks.jsonl)
+
+저장소 루트에서 실행한다. Windows에서 PowerShell 7, Go 1.20 이상, Python 3.10 이상을 사용한다. MySQL 경로는 Linux 컨테이너용 Docker Compose와 mysql:8.4 이미지가 필요하다. 빌드에 필요한 Go MySQL 드라이버 v1.7.1 소스와 라이선스를 go/vendor에 포함했다.
 
 ## 실행 순서
 
 ```powershell
-Set-Location mysql-ops-lab/settlement
+Set-Location mysql-season-settlement-lab
 ./run.ps1 -Stage SelfTest
 ./run.ps1 -Stage Smoke -AllowLabFaults
 ./run.ps1 -Stage Boundary
@@ -48,4 +58,4 @@ bin/settlelab.exe verify evidence/new100
 
 공개 전 검증이 실패하면 지급을 진행하지 않는다. F6은 정확히 한 행의 금액을 바꾼 뒤 거절을 기대한다. 일반 요청은 이전 시즌을 조회하고 독립 활동 카운터를 갱신한다. 요청별 예정·전송·시작·연결 획득·종료 시각은 requests.csv에 남긴다. 보고서 지연은 예정 시각부터 성공한 요청이 끝날 때까지이며 오류 수를 별도 표시한다. F5의 복구 시간에는 남은 지급 완료까지 포함한다.
 
-전체 원본이 있는 실행 폴더는 python src/report.py evidence/faults 형식으로 재검사한다. 요약 파일을 다시 만들 때 감사 예외와 실험 실패를 구분한다. 감사 예외가 없어도 summary.csv의 FAIL은 실패다. 배포 ZIP에는 작은 시험의 DB와 CSV 및 대규모 시험의 요청·이벤트·판정 로그를 보존했다. 대규모 DB 및 입력 파일은 로컬 작업 폴더에 남겼다. ZIP에서 전체 evidence 재감사 시 대규모 DB가 필요하다. 소스는 최종본이며 초기 실패 로그는 수정 전 실행을 포함한다.
+전체 원본이 있는 실행 폴더는 python src/report.py evidence/faults 형식으로 재검사한다. 요약 파일을 다시 만들 때 감사 예외와 실험 실패를 구분한다. 감사 예외가 없어도 summary.csv의 FAIL은 실패다.

@@ -1,0 +1,52 @@
+name: mysql-season-settlement-lab
+
+services:
+  primary:
+    image: mysql:8.4
+    command:
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+    environment:
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_ROOT_PASSWORD: ${LAB_PRIMARY_ROOT_PASSWORD:-ops-lab-primary-local}
+      MYSQL_DATABASE: ops_lab
+      MYSQL_USER: ops_lab
+      MYSQL_PASSWORD: ${LAB_MYSQL_PASSWORD:-ops-lab-local}
+    volumes:
+      - primary-data:/var/lib/mysql
+      - ./config/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -N -e "SELECT 1 FROM payout_ledger LIMIT 0"']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+
+  replica:
+    image: mysql:8.4
+    command:
+      - --server-id=2
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --skip-log-bin
+      - --log-replica-updates=OFF
+    environment:
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_ROOT_PASSWORD: ${LAB_REPLICA_ROOT_PASSWORD:-ops-lab-replica-local}
+      MYSQL_INITDB_SKIP_TZINFO: 'yes'
+    volumes:
+      - replica-data:/var/lib/mysql
+    healthcheck:
+      # Only check the TCP listener. Replication health is checked separately.
+      test: ['CMD', 'mysqladmin', '--protocol=TCP', '-h', '127.0.0.1', '--silent', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  primary-data:
+  replica-data:

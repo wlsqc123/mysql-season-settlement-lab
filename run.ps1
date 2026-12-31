@@ -7,7 +7,7 @@ param(
  [switch]$AllowLabFaults,[string]$Folder,[switch]$ReuseMatrix
 )
 $ErrorActionPreference='Stop'
-$lab=Split-Path $PSScriptRoot -Parent
+$lab=$PSScriptRoot
 function Assert-Native {if($LASTEXITCODE -ne 0){throw "Process exited $LASTEXITCODE"}}
 function Invoke-RootQuery([string]$Query,[string]$Service='primary'){
  $Query | docker compose exec -T $Service sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -N -B'
