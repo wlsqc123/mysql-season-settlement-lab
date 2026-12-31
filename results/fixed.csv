@@ -1,0 +1,5 @@
+condition,write_count,client_ms,server_ms,total_ms,schedule_ms,background_commits_including_warmup,samples,log_waits,row_lock_waits,wait_free,fsync_count,peak_checkpoint_age_bytes,peak_dirty_pages,sampled_gtid_differences,redo_misc_s_full,binlog_misc_s_full
+0-0,600,12.5875,11.8242,25.5052,14.2807,0,60,0,0,0,2422,6256485,484,3,6.7323,3.0623
+100-0,600,23.7091,23.0463,31.8168,12.0222,3257,60,0,0,0,8455,10384695,845,40,45.1952,23.2011
+1000-0,600,26.9379,26.6674,34.5324,10.2241,2819,60,0,0,0,12455,52350814,1064,41,48.9641,21.5851
+1000-180,600,15.9974,15.1023,27.4093,14.4708,316,60,0,0,0,3752,12862842,843,9,11.7862,4.7987
