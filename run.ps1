@@ -4,7 +4,7 @@ param(
  [ValidateSet('SelfTest','Smoke','Boundary','Faults','Matrix','Report','Diagnose')][string]$Stage='Smoke',
  [ValidateSet('mysql','sqlite')][string]$Engine='mysql',
  [int]$Guilds=100000,[int]$Repeats=0,[int]$Rps=50,[int]$Workers=12,
- [switch]$AllowLabFaults,[string]$Folder
+ [switch]$AllowLabFaults,[string]$Folder,[switch]$ReuseMatrix
 )
 $ErrorActionPreference='Stop'
 $lab=Split-Path $PSScriptRoot -Parent
@@ -16,6 +16,10 @@ function Invoke-RootQuery([string]$Query,[string]$Service='primary'){
 function Invoke-Trial([string]$Label,[int]$Count,[string]$Path,[int]$Batch,[string]$Fault=''){
  $project="settlement-"+[guid]::NewGuid().ToString("N")
  $out=Join-Path $Folder $Label
+ if($ReuseMatrix -and $Stage -eq 'Matrix' -and (Test-Path "$out/replica-audit.tsv")){
+   Write-Host "Already verified $Label"
+   return
+ }
  $up=$false
  try{
  if($Engine -eq 'mysql'){
@@ -79,6 +83,11 @@ try{
  if($Stage -in 'Smoke','Faults' -and !$AllowLabFaults){throw 'Use -AllowLabFaults for isolated child termination'}
  if(!$Folder){$Folder="evidence/$Engine-$Stage-"+(Get-Date -Format yyyyMMdd-HHmmss)}
  if($Stage -ne 'SelfTest'){New-Item -ItemType Directory -Path $Folder | Out-Null}
+ if($ReuseMatrix){
+   if($Stage -ne 'Matrix' -or $Engine -ne 'mysql' -or $Guilds -ne 100000 -or $Workers -ne 12 -or $Rps -ne 50){throw 'Unexpected matrix parameters'}
+   python src/resume_matrix.py $Folder
+   Assert-Native
+ }
  $exe=Join-Path $PSScriptRoot 'bin/settlelab.exe'
  [void][IO.Directory]::CreateDirectory((Split-Path $exe))
  Push-Location go

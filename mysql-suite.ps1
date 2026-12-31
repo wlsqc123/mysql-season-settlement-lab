@@ -1,5 +1,5 @@
 #requires -Version 7.0
-param([switch]$Quick,[switch]$Resume)
+param([switch]$Quick,[switch]$Resume,[switch]$ContinueMatrix)
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 $base="evidence/mysql-suite-"+(Get-Date -Format yyyyMMdd-HHmmss)
@@ -12,10 +12,11 @@ try {
   & ./run.ps1 -Stage SelfTest
   $stages=@('Smoke','Boundary','Faults','Diagnose','Matrix')
   if($Resume){$stages=@('Diagnose','Matrix')}
+  if($ContinueMatrix){$stages=@('Matrix')}
   if($Quick){$stages=@('Smoke')}
   foreach($s in $stages){
     Write-Host "Running $s in $base"
-    try { & ./run.ps1 -Stage $s -Engine mysql -Folder "$base/$s" -AllowLabFaults }
+    try { & ./run.ps1 -Stage $s -Engine mysql -Folder "$base/$s" -AllowLabFaults -ReuseMatrix:$ContinueMatrix }
     catch {
       if ($s -ne 'Diagnose'){throw}
       $_ | Out-String | Set-Content "$base/diagnose-error.txt"
