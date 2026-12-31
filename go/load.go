@@ -40,6 +40,7 @@ func makePlan() {
 }
 
 type sample struct {
+	Begun, Updated                  int64
 	ID, G, W                        int
 	Due, Sent, Start, Acquired, End int64
 	Status                          string
@@ -65,7 +66,23 @@ func query(d *sql.DB, s sample, zero time.Time) sample {
 		defer cn.Close()
 		if s.W == 1 {
 			var r sql.Result
-			r, e = cn.ExecContext(req, "UPDATE st_activity SET counter=counter+1 WHERE gid=?", s.G)
+			const update = "UPDATE st_activity SET counter=counter+1 WHERE gid=?"
+			if c.Engine == "mysql" && os.Getenv("SETTLE_TRACE") == "split" {
+				var tx *sql.Tx
+				tx, e = cn.BeginTx(req, nil)
+				s.Begun = time.Since(zero).Nanoseconds()
+				if e == nil {
+					r, e = tx.ExecContext(req, update, s.G)
+					s.Updated = time.Since(zero).Nanoseconds()
+					if e == nil {
+						e = tx.Commit()
+					} else {
+						_ = tx.Rollback()
+					}
+				}
+			} else {
+				r, e = cn.ExecContext(req, update, s.G)
+			}
 			if e == nil {
 				n, err := r.RowsAffected()
 				if err != nil || n != 1 {
@@ -175,7 +192,7 @@ func (t *traffic) finish(start, end time.Time) map[string]any {
 	must(e)
 	defer f.Close()
 	w := bufio.NewWriter(f)
-	fmt.Fprintln(w, "id,gid,write,phase,due_ns,sent_ns,start_ns,acquired_ns,end_ns,status")
+	fmt.Fprintln(w, "id,gid,write,phase,due_ns,sent_ns,start_ns,acquired_ns,end_ns,status,begun_ns,updated_ns")
 	v := map[string][]int64{}
 	counts := map[int]int{}
 	bad := 0
@@ -192,7 +209,7 @@ func (t *traffic) finish(start, end time.Time) map[string]any {
 		if s.Due >= end.Sub(t.start).Nanoseconds() {
 			phase = "tail"
 		}
-		fmt.Fprintf(w, "%d,%d,%d,%s,%d,%d,%d,%d,%d,%s\n", s.ID, s.G, s.W, phase, s.Due, s.Sent, s.Start, s.Acquired, s.End, s.Status)
+		fmt.Fprintf(w, "%d,%d,%d,%s,%d,%d,%d,%d,%d,%s,%d,%d\n", s.ID, s.G, s.W, phase, s.Due, s.Sent, s.Start, s.Acquired, s.End, s.Status, s.Begun, s.Updated)
 		if s.Status != "OK" {
 			bad++
 			continue

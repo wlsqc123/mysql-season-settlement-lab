@@ -28,12 +28,18 @@ var started, crash, finish time.Time
 
 func record(x any)        { must(json.NewEncoder(logFile).Encode(x)) }
 func count(d *sql.DB) int { return scalar(d, "SELECT COUNT(*) FROM "+table()+" WHERE run_id=1") }
+func targetChunk(n, b int) int {
+	if n == 100000 && (b == 100 || b == 1000) {
+		return 50000/b - 1
+	}
+	return 1
+}
 func inspectCrash() {
 	// Acquiring the marker after killing the child fences unfinished writes.
 	tx, e := db.Begin()
 	must(e)
 	defer tx.Rollback()
-	q := "SELECT done FROM st_chunk WHERE k=1"
+	q := "SELECT done FROM st_chunk WHERE k=" + strconv.Itoa(targetChunk(c.N, c.B))
 	if c.Engine == "mysql" {
 		q += " FOR UPDATE"
 	}
@@ -43,7 +49,13 @@ func inspectCrash() {
 	v.AtCrash = count(db)
 	v.DoneAtCrash = scalar(db, "SELECT COUNT(*) FROM st_chunk WHERE done>0")
 	want := map[string]int{"F1": 100, "F2": 100, "F3": 200, "F4": 203, "F5": 203}[c.Fault]
-	assert(v.AtCrash == want && v.DoneAtCrash == (want+99)/100, "bad durable boundary")
+	if c.N == 100000 {
+		want = 50000
+		if c.Fault == "F2" {
+			want -= c.B
+		}
+	}
+	assert(v.AtCrash == want && v.DoneAtCrash == (want+c.B-1)/c.B, "bad durable boundary")
 	pub := scalar(db, "SELECT active_run FROM st_publication WHERE season=1")
 	if c.Fault == "F5" {
 		assert(pub == 1 && scalar(db, "SELECT COUNT(*) FROM payout_ledger WHERE account_id>=1000000") == 1, "payment boundary")
@@ -175,12 +187,13 @@ func execute() {
 	v.Attempts = 1
 	if child(1) {
 		v.Attempts++
+		record(map[string]any{"restart": time.Now().UTC()})
 		assert(!child(2), "repeated crash")
 		if c.Fault == "F5" {
 			assert(v.Replay, "payment replay missing")
 			v.RecoveryMS = float64(time.Since(crash).Microseconds()) / 1000
 		} else {
-			assert(v.AddedAfter == 203-v.AtCrash && v.Skipped == v.AtCrash, "unexpected resume range")
+			assert(v.AddedAfter == c.N-v.AtCrash && v.Skipped == v.AtCrash, "unexpected resume range")
 		}
 	}
 	assert(!finish.IsZero(), "no terminal event")
@@ -198,7 +211,7 @@ func execute() {
 	if v.Load != nil {
 		assert(v.Load["errors"].(int) == 0, "foreground errors; rank checked separately")
 	}
-	if c.Observe {
+	if c.Observe && c.Warm == 0 {
 		probes()
 		reconcile()
 	}
@@ -256,8 +269,12 @@ func main() {
 		c.B = c.N
 	}
 	if c.Fault != "" {
-		assert(*allow && c.Path == "C" && c.N == 203 && c.B == 100 && len(c.Fault) == 2 && c.Fault[0] == 'F' && c.Fault[1] >= '1' && c.Fault[1] <= '6', "bad fault")
-		c.Pay = true
+		if c.N == 100000 {
+			assert(*allow && c.Path == "C" && (c.B == 100 || c.B == 1000) && (c.Fault == "F2" || c.Fault == "F3") && !c.Pay, "invalid recovery trial")
+		} else {
+			assert(*allow && c.Path == "C" && c.N == 203 && c.B == 100 && len(c.Fault) == 2 && c.Fault[0] == 'F' && c.Fault[1] >= '1' && c.Fault[1] <= '6', "bad fault")
+			c.Pay = true
+		}
 	}
 	plan()
 	if op == "plan" {

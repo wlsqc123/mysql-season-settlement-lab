@@ -64,3 +64,15 @@ func TestKeyAndCommit(t *testing.T) {
 type errCommit string
 
 func (e errCommit) Error() string { return string(e) }
+
+func TestTargetChunk(t *testing.T) {
+	for _, tc := range []struct{ rows, batch, want int }{
+		{203, 100, 1},
+		{100000, 100, 499},
+		{100000, 1000, 49},
+	} {
+		if got := targetChunk(tc.rows, tc.batch); got != tc.want {
+			t.Errorf("targetChunk(%d, %d) = %d, want %d", tc.rows, tc.batch, got, tc.want)
+		}
+	}
+}

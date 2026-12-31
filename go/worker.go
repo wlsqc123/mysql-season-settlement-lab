@@ -62,7 +62,7 @@ func chunk(k int) error {
 		return e
 	}
 	assert(int(m) == h-l+1, "partial insert")
-	if k == 1 {
+	if k == targetChunk(c.N, c.B) {
 		barrier("F1", k)
 	}
 	r, e = tx.Exec("UPDATE st_chunk SET done=? WHERE k=? AND done=0", m, k)
@@ -74,14 +74,14 @@ func chunk(k int) error {
 		return e
 	}
 	assert(a == 1, "marker race")
-	if k == 1 {
+	if k == targetChunk(c.N, c.B) {
 		barrier("F2", k)
 	}
 	commit := time.Now()
 	if e = tx.Commit(); e != nil {
 		return fmt.Errorf("unknown commit: %w", e)
 	}
-	if k == 1 {
+	if k == targetChunk(c.N, c.B) {
 		barrier("F3", k)
 	}
 	event("commit", k, int(m), commit)

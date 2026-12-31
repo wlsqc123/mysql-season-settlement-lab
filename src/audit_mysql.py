@@ -7,7 +7,8 @@ def check(p):
     m=json.loads((p/'manifest.json').read_bytes())
     n,b,f=m['N'],m['B'],m['Fault']
     assert v['Engine']==m['Engine']=='mysql' and v['Replica'] and v['GTID'] and v['Status']=='PASS' and v['Rows']==n
-    h=hashlib.sha256(f"{n}/{b}/{m['Path']}/{m['Seed']}/v1".encode())
+    prefix = f"pause={m['PauseMS']}/" if m.get('PauseMS', 0) > 0 else ""
+    h=hashlib.sha256(f"{prefix}{n}/{b}/{m['Path']}/{m['Seed']}/v1".encode())
     for name in ('input.csv','expected.csv','plan.csv'): h.update((p/name).read_bytes())
     assert h.hexdigest()==m['Fingerprint']
     a=(p/'primary-audit.tsv').read_bytes()
@@ -32,9 +33,13 @@ def check(p):
         if f!='F6':
             r,=[x for x in ev if 'after_kill' in x]
             want={'F1':100,'F2':100,'F3':200,'F4':203,'F5':203}[f]
+            if n==100000:
+                assert f in ('F2','F3') and b in (100,1000)
+                want=50000-(b if f=='F2' else 0)
+                assert r['done_chunks']==want//b
             assert r['after_kill']==v['AtCrash']==want and r['active_run']==int(f=='F5') and v['Attempts']==2
             if f=='F5': assert v['Replay'] and any(x.get('Phase')=='REPLAYED' for x in ev)
-            else: assert v['Skipped']==want and v['AddedAfter']==203-want
+            else: assert v['Skipped']==want and v['AddedAfter']==n-want
     writes=0
     if m['RPS']:
         with (p/'requests.csv').open() as fi,(p/'plan.csv').open() as plan:
@@ -55,7 +60,10 @@ if __name__=='__main__':
     d=Path(sys.argv[1])
     done=Counter()
     paid=0
-    for a in sorted(d.glob('*/*/replica-audit.tsv')):
+    files = sorted(d.glob('*/*/replica-audit.tsv')) + sorted(d.glob('*/replica-audit.tsv'))
+    if not files:
+        raise SystemExit("No MySQL audit files found")
+    for a in files:
         try: paid+=check(a.parent)
         except Exception:
             print('ERROR',a.parent)
