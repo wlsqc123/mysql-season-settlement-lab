@@ -14,7 +14,7 @@ def check(p):
     a=(p/'primary-audit.tsv').read_bytes()
     assert a==(p/'replica-audit.tsv').read_bytes()
     t={k:vals for k,*vals in csv.reader(a.decode('utf-8-sig').splitlines(),delimiter='\t')}
-    pub=bool(n and f!='F6')
+    pub=bool(n and f not in ('F6','F7'))
     assert t['phase']==['PUBLISHED' if pub else ('EMPTY' if not n else 'REJECTED'),str(int(pub))]
     assert v['Published']==pub and v['Injected']==bool(f)
     total=10*n+90*(n//10)
@@ -30,7 +30,7 @@ def check(p):
     ev=[json.loads(line) for line in (p/'events.jsonl').read_bytes().splitlines()]
     if f:
         assert sum(x.get('Phase')==f for x in ev)==1
-        if f!='F6':
+        if f not in ('F6','F7'):
             r,=[x for x in ev if 'after_kill' in x]
             want={'F1':100,'F2':100,'F3':200,'F4':203,'F5':203}[f]
             if n==100000:

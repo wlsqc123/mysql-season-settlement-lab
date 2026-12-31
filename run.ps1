@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
- [ValidateSet('SelfTest','Smoke','Boundary','Faults','Matrix','Report','Diagnose','Latency','Extended')][string]$Stage='Smoke',
+ [ValidateSet('SelfTest','Smoke','Boundary','Faults','Matrix','Report','Diagnose','Latency','Extended','Fixed','Swap')][string]$Stage='Smoke',
  [ValidateSet('mysql','sqlite')][string]$Engine='mysql',
  [int]$Guilds=100000,[int]$Repeats=0,[int]$Rps=50,[int]$Workers=12,
  [switch]$AllowLabFaults,[string]$Folder,[switch]$ReuseMatrix
@@ -13,7 +13,7 @@ function Invoke-RootQuery([string]$Query,[string]$Service='primary'){
  $Query | docker compose exec -T $Service sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -N -B'
  Assert-Native
 }
-function Invoke-Trial([string]$Label,[int]$Count,[string]$Path,[int]$Batch,[string]$Fault=''){
+function Invoke-Trial([string]$Label,[int]$Count,[string]$Path,[int]$Batch,[string]$Fault='',[int]$PauseMS=0){
  $project="settlement-"+[guid]::NewGuid().ToString("N")
  $out=Join-Path $Folder $Label
  if($ReuseMatrix -and $Stage -eq 'Matrix' -and (Test-Path "$out/replica-audit.tsv")){
@@ -28,6 +28,7 @@ function Invoke-Trial([string]$Label,[int]$Count,[string]$Path,[int]$Batch,[stri
  foreach($key in 'LAB_PRIMARY_ROOT_PASSWORD','LAB_REPLICA_ROOT_PASSWORD','LAB_MYSQL_PASSWORD','LAB_REPLICATION_PASSWORD','SETTLE_TOKEN'){
  Set-Item "Env:$key" ([guid]::NewGuid().ToString('N'))
  }
+ if($Stage -eq 'Fixed'){$env:COMPOSE_FILE+=[IO.Path]::PathSeparator+(Join-Path $lab 'compose.fixed.yml')}
  $resolved=docker compose config --format json | ConvertFrom-Json
  Assert-Native
  if($resolved.name -ne $project -or $resolved.volumes.'primary-data'.name -notlike "$project*" -or $resolved.volumes.'replica-data'.name -notlike "$project*"){throw "Isolation check failed"}
@@ -39,11 +40,22 @@ function Invoke-Trial([string]$Label,[int]$Count,[string]$Path,[int]$Batch,[stri
  $env:SETTLE_PRIMARY=((docker compose port primary 3306) -split ':')[-1]
  $env:SETTLE_REPLICA=((docker compose port replica 3306) -split ':')[-1]
  Invoke-RootQuery "CREATE TABLE ops_lab.settlement_guard(token VARCHAR(64)); INSERT INTO ops_lab.settlement_guard VALUES('$env:SETTLE_TOKEN'); CREATE USER 'settle_reader'@'%' IDENTIFIED BY '$env:LAB_MYSQL_PASSWORD'; GRANT SELECT ON ops_lab.* TO 'settle_reader'@'%';"
- if($Stage -in 'Diagnose','Latency','Extended'){
+ if($Stage -in 'Diagnose','Latency','Extended','Fixed'){
  Invoke-RootQuery "GRANT SELECT ON performance_schema.global_status TO 'ops_lab'@'%'; GRANT SELECT ON performance_schema.data_lock_waits TO 'ops_lab'@'%'; GRANT SELECT ON performance_schema.replication_connection_status TO 'settle_reader'@'%';"
  }
  $gtid=Invoke-RootQuery 'SELECT HEX(@@GLOBAL.gtid_executed);'
  if((Invoke-RootQuery "SELECT WAIT_FOR_EXECUTED_GTID_SET(CONVERT(UNHEX('$gtid') USING ascii),60);" replica) -ne '0'){throw 'Replica not ready'}
+ }
+ if($Stage -eq 'Fixed'){
+ Invoke-RootQuery "SET sql_log_bin=0; UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME='events_statements_history_long'; UPDATE performance_schema.setup_instruments SET ENABLED='YES',TIMED='YES' WHERE NAME IN ('wait/io/file/sql/binlog','wait/io/file/innodb/innodb_log_file','statement/sql/commit'); GRANT SELECT ON performance_schema.file_summary_by_event_name TO 'ops_lab'@'%';"
+ $env:SETTLE_TRACE='split'
+ & $exe probe $out $Batch $PauseMS
+ Assert-Native
+ Invoke-RootQuery "SELECT THREAD_ID,EVENT_ID,TIMER_START,TIMER_END,TIMER_WAIT FROM performance_schema.events_statements_history_long WHERE EVENT_NAME='statement/sql/commit' ORDER BY THREAD_ID,EVENT_ID" |Set-Content "$out/server.tsv"
+ Assert-Native
+ Invoke-RootQuery "SELECT VERSION(),@@global.sync_binlog,@@global.innodb_flush_log_at_trx_commit,@@innodb_buffer_pool_size,@@transaction_isolation" |Set-Content "$out/settings.tsv"
+ Assert-Native
+ return
  }
  $opts=@('run','-out',$out,'-engine',$Engine,'-n',$Count,'-path',$Path,'-b',$Batch,'-workers',$Workers)
  if($Stage -eq 'Latency'){
@@ -108,6 +120,22 @@ try{
  }finally{Pop-Location}
  if($Engine -eq 'mysql'){docker version --format '{{.Server.Version}}';Assert-Native}
  switch($Stage){
+ Fixed {
+   if($Engine -ne 'mysql' -or $Workers -ne 12 -or $Rps -ne 50){throw 'Fixed requires MySQL, 12 workers and 50 RPS'}
+   foreach($case in '0-0','1000-0','1000-180','100-0'){
+     $b,$ms=$case.Split('-')
+     Invoke-Trial $case 100000 C ([int]$b) -PauseMS ([int]$ms)
+   }
+   python src/check_fixed.py $Folder
+   Assert-Native
+   return
+ }
+ Swap {
+   if(!$AllowLabFaults -or $Engine -ne 'mysql'){throw 'Swap requires MySQL and -AllowLabFaults'}
+   Invoke-Trial F7 203 C 100 F7
+   python src/audit_mysql.py $Folder
+   Assert-Native
+ }
  Latency {
    if($Engine -ne 'mysql' -or $Workers -ne 12 -or $Rps -ne 50){throw 'Latency requires MySQL, 12 workers and 50 RPS'}
    $cases=@('Auto-100','Auto-1000','Paced-1000','Split-100','Split-1000')

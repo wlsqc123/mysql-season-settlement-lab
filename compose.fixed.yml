@@ -1,0 +1,9 @@
+services:
+  primary:
+    command:
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --performance-schema-events-statements-history-long-size=60000

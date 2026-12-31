@@ -215,6 +215,7 @@ func worker() {
 			}
 		}
 		barrier("F6", 0)
+		barrier("F7", 0)
 		if e := checkRank(db); e != nil {
 			run("UPDATE st_run SET phase='REJECTED'")
 			event("rejected", 0, 0, time.Now())

@@ -115,8 +115,12 @@ func child(a int) bool {
 			assert(!v.Injected && a == 1, "double injection")
 			must(logFile.Sync())
 			v.Injected = true
-			if c.Fault == "F6" {
-				run("UPDATE st_result SET amount=amount+1 WHERE run_id=1 AND seq=1")
+			if c.Fault == "F6" || c.Fault == "F7" {
+				if c.Fault == "F7" {
+					run("UPDATE st_result SET amount=CASE rnk WHEN 1 THEN 10 ELSE 100 END WHERE run_id=1 AND rnk IN (1,203)")
+				} else {
+					run("UPDATE st_result SET amount=amount+1 WHERE run_id=1 AND seq=1")
+				}
 				_, e = fmt.Fprintln(control, "continue")
 				must(e)
 				continue
@@ -134,9 +138,15 @@ func child(a int) bool {
 func verify(d *sql.DB) {
 	assert(scalar(d, "SELECT COUNT(*) FROM st_run WHERE fingerprint=?", c.Fingerprint) == 1, "manifest mismatch")
 	pub := scalar(d, "SELECT active_run FROM st_publication WHERE season=1")
-	if c.Fault == "F6" {
+	if c.Fault == "F6" || c.Fault == "F7" {
 		assert(pub == 0 && scalar(d, "SELECT COUNT(*) FROM st_run WHERE phase='REJECTED'") == 1 && count(d) == c.N, "not rejected")
-		assert(scalar(d, "SELECT COUNT(*) FROM st_result r JOIN st_candidate t ON r.run_id=t.run_id AND r.seq=t.seq WHERE r.run_id=1 AND r.amount<>t.amount") == 1, "bad corruption fixture")
+		mismatches := 1
+		if c.Fault == "F7" {
+			mismatches = 2
+			assert(scalar(d, "SELECT SUM(amount) FROM st_result WHERE run_id=1") == 3830, "changed sum")
+			assert(scalar(d, "SELECT COUNT(*) FROM st_result WHERE run_id=1 AND ((rnk=1 AND amount=10) OR (rnk=203 AND amount=100))") == 2, "not swapped")
+		}
+		assert(scalar(d, "SELECT COUNT(*) FROM st_result r JOIN st_candidate t ON r.run_id=t.run_id AND r.seq=t.seq WHERE r.run_id=1 AND r.amount<>t.amount") == mismatches, "bad corruption fixture")
 		checkPay(d, false)
 		return
 	}
@@ -225,6 +235,10 @@ func main() {
 		panic("plan/run/worker/verify")
 	}
 	op := os.Args[1]
+	if op == "probe" {
+		probe()
+		return
+	}
 	if op == "worker" || op == "verify" {
 		c.Dir = os.Args[2]
 		must(json.Unmarshal(read(file("manifest.json")), &c))
@@ -244,7 +258,7 @@ func main() {
 	f.StringVar(&c.Dir, "out", "", "fresh output folder")
 	f.StringVar(&c.Engine, "engine", "mysql", "mysql or sqlite")
 	f.StringVar(&c.Path, "path", "C", "A/B/C")
-	f.StringVar(&c.Fault, "fault", "", "F1..F6")
+	f.StringVar(&c.Fault, "fault", "", "F1..F7")
 	f.IntVar(&c.N, "n", 203, "guilds")
 	f.IntVar(&c.B, "b", 100, "chunk size")
 	f.IntVar(&c.Seed, "seed", 20261230, "seed")
@@ -272,7 +286,7 @@ func main() {
 		if c.N == 100000 {
 			assert(*allow && c.Path == "C" && (c.B == 100 || c.B == 1000) && (c.Fault == "F2" || c.Fault == "F3") && !c.Pay, "invalid recovery trial")
 		} else {
-			assert(*allow && c.Path == "C" && c.N == 203 && c.B == 100 && len(c.Fault) == 2 && c.Fault[0] == 'F' && c.Fault[1] >= '1' && c.Fault[1] <= '6', "bad fault")
+			assert(*allow && c.Path == "C" && c.N == 203 && c.B == 100 && len(c.Fault) == 2 && c.Fault[0] == 'F' && c.Fault[1] >= '1' && c.Fault[1] <= '7', "bad fault")
 			c.Pay = true
 		}
 	}
