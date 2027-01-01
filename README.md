@@ -6,6 +6,10 @@
 
 [장애 18회](results/faults.csv) · [MySQL 실행별 결과](results/mysql.csv) · [요청 지연 분포](results/latency.csv) · [격리 수준과 잠금](results/visibility-locks.jsonl) · [실행 순서](#실행-순서)
 
+## 지급 원장 인덱스와 실행 계획
+
+[20만 행에서 신규 인덱스의 영향 검증](optimizer/README.md) · 특정 금액을 찾는 조회는 빨라졌지만 기존 최신순 조회는 같은 인덱스에서 20행 대신 150,020행을 읽었다. 인덱스 가시성을 원복하고 실행 계획과 쓰기 비용을 비교했다. 기존 99회와 별도 실험이다.
+
 ## 포트폴리오 수치 찾기
 
 [추가 검증과 측정 기록](results/follow-up.md)에서 합계가 같은 보상 교환, 60초간 일반 쓰기 600건의 Go·MySQL COMMIT 비교, 별도 지급 원장 DDL 실험을 확인할 수 있다.
