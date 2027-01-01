@@ -1,0 +1,2402 @@
+[
+ {
+  "stage": "base_only",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "10.00",
+  "est_rows": 9658,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=3.77..3.9 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=20215 rows=9658) (actual time=3.76..3.9 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 1 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=3.75..3.85 rows=2000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 9658,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "19249.43",
+       "eval_cost": "965.82",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "2M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "base_only",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "100.00",
+  "est_rows": 96582,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=3.62..3.62 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 1 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=3.62..3.62 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 96582,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10557.05",
+       "eval_cost": "9658.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "20M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "base_only",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 99432,
+  "pct": "10.00",
+  "est_rows": 9943,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=4.27..4.28 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=20215 rows=9943) (actual time=4.27..4.28 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 2 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=99432) (actual time=4.27..4.27 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 99432,
+      "rows_produced_per_join": 9943,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "19220.93",
+       "eval_cost": "994.32",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "2M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "base_only",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 99432,
+  "pct": "100.00",
+  "est_rows": 99432,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=4.24..4.24 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 2 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=99432) (actual time=4.23..4.24 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 99432,
+      "rows_produced_per_join": 99432,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10272.05",
+       "eval_cost": "9943.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "21M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "base_only",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "10.00",
+  "est_rows": 9658,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=52.6..52.6 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=20215 rows=9658) (actual time=52.6..52.6 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 3 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=4.23..51.3 rows=49520 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 9658,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "19249.43",
+       "eval_cost": "965.82",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "2M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "base_only",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "100.00",
+  "est_rows": 96582,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=4.07..4.07 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 3 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=4.07..4.07 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 96582,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10557.05",
+       "eval_cost": "9658.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "20M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "base_only",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 1000,
+  "pct": "10.00",
+  "est_rows": 100,
+  "tree": "-> Limit: 20 row(s)  (cost=450 rows=20) (actual time=0.145..0.495 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=450 rows=100) (actual time=0.145..0.493 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 4 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=450 rows=1000) (actual time=0.142..0.481 rows=400 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "450.26"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 1000,
+      "rows_produced_per_join": 100,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "440.26",
+       "eval_cost": "10.00",
+       "prefix_cost": "450.26",
+       "data_read_per_join": "21K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "base_only",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 1000,
+  "pct": "100.00",
+  "est_rows": 1000,
+  "tree": "-> Limit: 20 row(s)  (cost=450 rows=20) (actual time=0.125..0.127 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 4 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=450 rows=1000) (actual time=0.124..0.125 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "450.26"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 1000,
+      "rows_produced_per_join": 1000,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "350.26",
+       "eval_cost": "100.00",
+       "prefix_cost": "450.26",
+       "data_read_per_join": "218K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0238..0.0275 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0231..0.0259 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 1 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0215..0.0229 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 120,
+  "pct": "48.57",
+  "est_rows": 33140,
+  "tree": "-> Limit: 20 row(s)  (cost=9.21 rows=20) (actual time=150..150 rows=20 loops=1)\n    -> Filter: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=9.21 rows=58.3) (actual time=150..150 rows=20 loops=1)\n        -> Index scan on ledger using base (reverse)  (cost=9.21 rows=120) (actual time=0.0961..145 rows=150020 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8542.77"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "index",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at",
+       "ledger_id"
+      ],
+      "key_length": "23",
+      "rows_examined_per_scan": 120,
+      "rows_produced_per_join": 33140,
+      "filtered": "48.57",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "5228.78",
+       "eval_cost": "3314.00",
+       "prefix_cost": "8542.78",
+       "data_read_per_join": "7M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0244..0.028 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0238..0.0265 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 2 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0226..0.0238 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 120,
+  "pct": "50.00",
+  "est_rows": 33140,
+  "tree": "-> Limit: 20 row(s)  (cost=9.48 rows=20) (actual time=111..111 rows=20 loops=1)\n    -> Filter: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=9.48 rows=60) (actual time=111..111 rows=20 loops=1)\n        -> Index scan on ledger using base (reverse)  (cost=9.48 rows=120) (actual time=0.159..107 rows=100020 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8542.77"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "index",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at",
+       "ledger_id"
+      ],
+      "key_length": "23",
+      "rows_examined_per_scan": 120,
+      "rows_produced_per_join": 33140,
+      "filtered": "50.00",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "5228.78",
+       "eval_cost": "3314.00",
+       "prefix_cost": "8542.78",
+       "data_read_per_join": "7M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0264..0.0299 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0257..0.0284 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 3 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0244..0.0256 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 127,
+  "pct": "48.57",
+  "est_rows": 31236,
+  "tree": "-> Limit: 20 row(s)  (cost=9.74 rows=20) (actual time=51.5..51.5 rows=20 loops=1)\n    -> Filter: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=9.74 rows=61.7) (actual time=51.5..51.5 rows=20 loops=1)\n        -> Index scan on ledger using base (reverse)  (cost=9.74 rows=127) (actual time=0.172..49.6 rows=50020 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8052.10"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "index",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at",
+       "ledger_id"
+      ],
+      "key_length": "23",
+      "rows_examined_per_scan": 127,
+      "rows_produced_per_join": 31236,
+      "filtered": "48.57",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "4928.50",
+       "eval_cost": "3123.60",
+       "prefix_cost": "8052.10",
+       "data_read_per_join": "6M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 50,
+  "pct": "100.00",
+  "est_rows": 50,
+  "tree": "-> Limit: 20 row(s)  (cost=11.2 rows=20) (actual time=0.0196..0.0248 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=11.2 rows=50) (actual time=0.0189..0.0232 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 4 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=11.2 rows=50) (actual time=0.0177..0.0199 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "11.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 50,
+      "rows_produced_per_join": 50,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "6.25",
+       "eval_cost": "5.00",
+       "prefix_cost": "11.25",
+       "data_read_per_join": "10K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 333,
+  "pct": "100.00",
+  "est_rows": 333,
+  "tree": "-> Limit: 20 row(s)  (cost=87.7 rows=20) (actual time=0.38..0.381 rows=20 loops=1)\n    -> Sort: ledger.created_at DESC, ledger.ledger_id DESC, limit input to 20 row(s) per chunk  (cost=87.7 rows=333) (actual time=0.379..0.38 rows=20 loops=1)\n        -> Filter: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=0.263..87.7 rows=333) (actual time=0.00749..0.245 rows=1000 loops=1)\n            -> Covering index skip scan on ledger using idx_eq over account_id = 4, '2026-01-01 00:00:00' <= created_at  (cost=0.263..87.7 rows=333) (actual time=0.00595..0.173 rows=1000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "87.66"
+    },
+    "ordering_operation": {
+     "using_filesort": true,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 333,
+      "rows_produced_per_join": 333,
+      "filtered": "100.00",
+      "using_index_for_skip_scan": true,
+      "cost_info": {
+       "read_cost": "54.37",
+       "eval_cost": "33.30",
+       "prefix_cost": "87.67",
+       "data_read_per_join": "72K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "uniform",
+  "hint": "ignore_eq",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger IGNORE INDEX (idx_eq) WHERE account_id=1 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "100.00",
+  "est_rows": 96582,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=5.07..5.07 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 1 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=5.07..5.07 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 96582,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10557.05",
+       "eval_cost": "9658.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "20M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "recent",
+  "hint": "ignore_eq",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger IGNORE INDEX (idx_eq) WHERE account_id=2 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 99432,
+  "pct": "100.00",
+  "est_rows": 99432,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=5.1..5.1 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 2 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=99432) (actual time=5.1..5.1 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 99432,
+      "rows_produced_per_join": 99432,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10272.05",
+       "eval_cost": "9943.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "21M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "old",
+  "hint": "ignore_eq",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger IGNORE INDEX (idx_eq) WHERE account_id=3 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "100.00",
+  "est_rows": 96582,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=3.68..3.68 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 3 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=3.68..3.68 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 96582,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10557.05",
+       "eval_cost": "9658.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "20M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "both",
+  "case": "small",
+  "hint": "ignore_eq",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger IGNORE INDEX (idx_eq) WHERE account_id=4 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 1000,
+  "pct": "100.00",
+  "est_rows": 1000,
+  "tree": "-> Limit: 20 row(s)  (cost=450 rows=20) (actual time=0.22..0.223 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 4 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=450 rows=1000) (actual time=0.219..0.221 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "450.26"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 1000,
+      "rows_produced_per_join": 1000,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "350.26",
+       "eval_cost": "100.00",
+       "prefix_cost": "450.26",
+       "data_read_per_join": "218K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0237..0.0273 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0231..0.0259 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 1 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0216..0.0229 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 33140,
+  "pct": "100.00",
+  "est_rows": 33140,
+  "tree": "-> Limit: 20 row(s)  (cost=8543 rows=20) (actual time=17.8..17.8 rows=20 loops=1)\n    -> Sort: ledger.created_at DESC, ledger.ledger_id DESC, limit input to 20 row(s) per chunk  (cost=8543 rows=33140) (actual time=17.8..17.8 rows=20 loops=1)\n        -> Filter: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=0.258..8543 rows=33140) (actual time=0.0072..11.7 rows=50000 loops=1)\n            -> Covering index skip scan on ledger using idx_eq over account_id = 1, '2026-01-01 00:00:00' <= created_at  (cost=0.258..8543 rows=33140) (actual time=0.00566..8.06 rows=50000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8542.77"
+    },
+    "ordering_operation": {
+     "using_filesort": true,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 33140,
+      "rows_produced_per_join": 33140,
+      "filtered": "100.00",
+      "using_index_for_skip_scan": true,
+      "cost_info": {
+       "read_cost": "5228.78",
+       "eval_cost": "3314.00",
+       "prefix_cost": "8542.78",
+       "data_read_per_join": "7M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0229..0.0265 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0224..0.0252 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 2 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0209..0.0222 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 33140,
+  "pct": "100.00",
+  "est_rows": 33140,
+  "tree": "-> Limit: 20 row(s)  (cost=8543 rows=20) (actual time=17.3..17.3 rows=20 loops=1)\n    -> Sort: ledger.created_at DESC, ledger.ledger_id DESC, limit input to 20 row(s) per chunk  (cost=8543 rows=33140) (actual time=17.3..17.3 rows=20 loops=1)\n        -> Filter: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=0.258..8543 rows=33140) (actual time=0.00723..11.1 rows=50000 loops=1)\n            -> Covering index skip scan on ledger using idx_eq over account_id = 2, '2026-01-01 00:00:00' <= created_at  (cost=0.258..8543 rows=33140) (actual time=0.00636..7.59 rows=50000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8542.77"
+    },
+    "ordering_operation": {
+     "using_filesort": true,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 33140,
+      "rows_produced_per_join": 33140,
+      "filtered": "100.00",
+      "using_index_for_skip_scan": true,
+      "cost_info": {
+       "read_cost": "5228.78",
+       "eval_cost": "3314.00",
+       "prefix_cost": "8542.78",
+       "data_read_per_join": "7M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0326..0.0374 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0321..0.0358 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 3 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.031..0.0328 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 31236,
+  "pct": "100.00",
+  "est_rows": 31236,
+  "tree": "-> Limit: 20 row(s)  (cost=8052 rows=20) (actual time=17.6..17.6 rows=20 loops=1)\n    -> Sort: ledger.created_at DESC, ledger.ledger_id DESC, limit input to 20 row(s) per chunk  (cost=8052 rows=31236) (actual time=17.6..17.6 rows=20 loops=1)\n        -> Filter: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=0.258..8052 rows=31236) (actual time=0.0088..11.3 rows=50000 loops=1)\n            -> Covering index skip scan on ledger using idx_eq over account_id = 3, '2026-01-01 00:00:00' <= created_at  (cost=0.258..8052 rows=31236) (actual time=0.00757..7.77 rows=50000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8052.10"
+    },
+    "ordering_operation": {
+     "using_filesort": true,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 31236,
+      "rows_produced_per_join": 31236,
+      "filtered": "100.00",
+      "using_index_for_skip_scan": true,
+      "cost_info": {
+       "read_cost": "4928.50",
+       "eval_cost": "3123.60",
+       "prefix_cost": "8052.10",
+       "data_read_per_join": "6M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 50,
+  "pct": "100.00",
+  "est_rows": 50,
+  "tree": "-> Limit: 20 row(s)  (cost=11.2 rows=20) (actual time=0.0157..0.0195 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=11.2 rows=50) (actual time=0.0152..0.0182 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 4 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=11.2 rows=50) (actual time=0.0137..0.0153 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "11.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 50,
+      "rows_produced_per_join": 50,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "6.25",
+       "eval_cost": "5.00",
+       "prefix_cost": "11.25",
+       "data_read_per_join": "10K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "order_off",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 333,
+  "pct": "100.00",
+  "est_rows": 333,
+  "tree": "-> Limit: 20 row(s)  (cost=87.7 rows=20) (actual time=0.331..0.333 rows=20 loops=1)\n    -> Sort: ledger.created_at DESC, ledger.ledger_id DESC, limit input to 20 row(s) per chunk  (cost=87.7 rows=333) (actual time=0.331..0.332 rows=20 loops=1)\n        -> Filter: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=0.263..87.7 rows=333) (actual time=0.00623..0.212 rows=1000 loops=1)\n            -> Covering index skip scan on ledger using idx_eq over account_id = 4, '2026-01-01 00:00:00' <= created_at  (cost=0.263..87.7 rows=333) (actual time=0.00519..0.146 rows=1000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "87.66"
+    },
+    "ordering_operation": {
+     "using_filesort": true,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 333,
+      "rows_produced_per_join": 333,
+      "filtered": "100.00",
+      "using_index_for_skip_scan": true,
+      "cost_info": {
+       "read_cost": "54.37",
+       "eval_cost": "33.30",
+       "prefix_cost": "87.67",
+       "data_read_per_join": "72K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0239..0.0288 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0233..0.0273 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 1 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0218..0.0239 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 120,
+  "pct": "48.57",
+  "est_rows": 33140,
+  "tree": "-> Limit: 20 row(s)  (cost=9.21 rows=20) (actual time=120..120 rows=20 loops=1)\n    -> Filter: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=9.21 rows=58.3) (actual time=120..120 rows=20 loops=1)\n        -> Index scan on ledger using base (reverse)  (cost=9.21 rows=120) (actual time=0.0934..116 rows=150020 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8542.77"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "index",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at",
+       "ledger_id"
+      ],
+      "key_length": "23",
+      "rows_examined_per_scan": 120,
+      "rows_produced_per_join": 33140,
+      "filtered": "48.57",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "5228.78",
+       "eval_cost": "3314.00",
+       "prefix_cost": "8542.78",
+       "data_read_per_join": "7M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0237..0.0272 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0228..0.0255 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 2 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0214..0.0227 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 120,
+  "pct": "50.00",
+  "est_rows": 33140,
+  "tree": "-> Limit: 20 row(s)  (cost=9.48 rows=20) (actual time=83.8..83.8 rows=20 loops=1)\n    -> Filter: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=9.48 rows=60) (actual time=83.8..83.8 rows=20 loops=1)\n        -> Index scan on ledger using base (reverse)  (cost=9.48 rows=120) (actual time=0.0945..80.7 rows=100020 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8542.77"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "index",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at",
+       "ledger_id"
+      ],
+      "key_length": "23",
+      "rows_examined_per_scan": 120,
+      "rows_produced_per_join": 33140,
+      "filtered": "50.00",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "5228.78",
+       "eval_cost": "3314.00",
+       "prefix_cost": "8542.78",
+       "data_read_per_join": "7M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 500,
+  "pct": "100.00",
+  "est_rows": 500,
+  "tree": "-> Limit: 20 row(s)  (cost=103 rows=20) (actual time=0.0249..0.0283 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=103 rows=500) (actual time=0.0244..0.027 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 3 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=103 rows=500) (actual time=0.0233..0.0245 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "103.44"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 500,
+      "rows_produced_per_join": 500,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "53.44",
+       "eval_cost": "50.00",
+       "prefix_cost": "103.44",
+       "data_read_per_join": "109K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 127,
+  "pct": "48.57",
+  "est_rows": 31236,
+  "tree": "-> Limit: 20 row(s)  (cost=9.74 rows=20) (actual time=44.1..44.1 rows=20 loops=1)\n    -> Filter: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=9.74 rows=61.7) (actual time=44.1..44.1 rows=20 loops=1)\n        -> Index scan on ledger using base (reverse)  (cost=9.74 rows=127) (actual time=0.433..42.5 rows=50020 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "8052.10"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "index",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at",
+       "ledger_id"
+      ],
+      "key_length": "23",
+      "rows_examined_per_scan": 127,
+      "rows_produced_per_join": 31236,
+      "filtered": "48.57",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "4928.50",
+       "eval_cost": "3123.60",
+       "prefix_cost": "8052.10",
+       "data_read_per_join": "6M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 50,
+  "pct": "100.00",
+  "est_rows": 50,
+  "tree": "-> Limit: 20 row(s)  (cost=11.2 rows=20) (actual time=0.0138..0.0172 rows=20 loops=1)\n    -> Filter: ((ledger.delta = 777) and (ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=11.2 rows=50) (actual time=0.0132..0.0158 rows=20 loops=1)\n        -> Covering index range scan on ledger using idx_eq over (account_id = 4 AND delta = 777 AND '2026-01-01 00:00:00' <= created_at) (reverse)  (cost=11.2 rows=50) (actual time=0.0122..0.0133 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "11.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 50,
+      "rows_produced_per_join": 50,
+      "filtered": "100.00",
+      "backward_index_scan": true,
+      "using_index": true,
+      "cost_info": {
+       "read_cost": "6.25",
+       "eval_cost": "5.00",
+       "prefix_cost": "11.25",
+       "data_read_per_join": "10K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`delta` = 777) and (`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "restored",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "idx_eq",
+  "est_scan": 333,
+  "pct": "100.00",
+  "est_rows": 333,
+  "tree": "-> Limit: 20 row(s)  (cost=87.7 rows=20) (actual time=0.313..0.314 rows=20 loops=1)\n    -> Sort: ledger.created_at DESC, ledger.ledger_id DESC, limit input to 20 row(s) per chunk  (cost=87.7 rows=333) (actual time=0.312..0.313 rows=20 loops=1)\n        -> Filter: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=0.263..87.7 rows=333) (actual time=0.00628..0.201 rows=1000 loops=1)\n            -> Covering index skip scan on ledger using idx_eq over account_id = 4, '2026-01-01 00:00:00' <= created_at  (cost=0.263..87.7 rows=333) (actual time=0.0052..0.137 rows=1000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "87.66"
+    },
+    "ordering_operation": {
+     "using_filesort": true,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base",
+       "idx_eq"
+      ],
+      "key": "idx_eq",
+      "used_key_parts": [
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "key_length": "24",
+      "rows_examined_per_scan": 333,
+      "rows_produced_per_join": 333,
+      "filtered": "100.00",
+      "using_index_for_skip_scan": true,
+      "cost_info": {
+       "read_cost": "54.37",
+       "eval_cost": "33.30",
+       "prefix_cost": "87.67",
+       "data_read_per_join": "72K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "10.00",
+  "est_rows": 9658,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=4.15..4.29 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=20215 rows=9658) (actual time=4.14..4.28 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 1 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=4.13..4.23 rows=2000 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 9658,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "19249.43",
+       "eval_cost": "965.82",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "2M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "uniform",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=1 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "100.00",
+  "est_rows": 96582,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=3.64..3.64 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 1 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 1) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=3.64..3.64 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 96582,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 1) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10557.05",
+       "eval_cost": "9658.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "20M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 99432,
+  "pct": "10.00",
+  "est_rows": 9943,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=3.76..3.77 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=20215 rows=9943) (actual time=3.76..3.77 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 2 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=99432) (actual time=3.76..3.77 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 99432,
+      "rows_produced_per_join": 9943,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "19220.93",
+       "eval_cost": "994.32",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "2M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "recent",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=2 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 99432,
+  "pct": "100.00",
+  "est_rows": 99432,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=3.67..3.68 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 2 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 2) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=99432) (actual time=3.67..3.67 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 99432,
+      "rows_produced_per_join": 99432,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 2) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10272.05",
+       "eval_cost": "9943.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "21M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "10.00",
+  "est_rows": 9658,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=46.4..46.4 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=20215 rows=9658) (actual time=46.4..46.4 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 3 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=3.81..45.1 rows=49520 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 9658,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "19249.43",
+       "eval_cost": "965.82",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "2M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "old",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=3 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 96582,
+  "pct": "100.00",
+  "est_rows": 96582,
+  "tree": "-> Limit: 20 row(s)  (cost=20215 rows=20) (actual time=3.7..3.71 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 3 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 3) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=20215 rows=96582) (actual time=3.7..3.7 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "20215.25"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 96582,
+      "rows_produced_per_join": 96582,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 3) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "10557.05",
+       "eval_cost": "9658.20",
+       "prefix_cost": "20215.25",
+       "data_read_per_join": "20M"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 1,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND delta=777 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 1000,
+  "pct": "10.00",
+  "est_rows": 100,
+  "tree": "-> Limit: 20 row(s)  (cost=450 rows=20) (actual time=0.123..0.375 rows=20 loops=1)\n    -> Filter: (ledger.delta = 777)  (cost=450 rows=100) (actual time=0.123..0.374 rows=20 loops=1)\n        -> Index range scan on ledger using base over (account_id = 4 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=450 rows=1000) (actual time=0.12..0.362 rows=400 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "450.26"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 1000,
+      "rows_produced_per_join": 100,
+      "filtered": "10.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "440.26",
+       "eval_cost": "10.00",
+       "prefix_cost": "450.26",
+       "data_read_per_join": "21K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ],
+      "attached_condition": "(`skewlab`.`ledger`.`delta` = 777)"
+     }
+    }
+   }
+  }
+ },
+ {
+  "stage": "rollback",
+  "case": "small",
+  "hint": "auto",
+  "filtered": 0,
+  "query": "SELECT /*bench*/ ledger_id,delta FROM ledger WHERE account_id=4 AND created_at>='2026-01-01' ORDER BY created_at DESC,ledger_id DESC LIMIT 20",
+  "key": "base",
+  "est_scan": 1000,
+  "pct": "100.00",
+  "est_rows": 1000,
+  "tree": "-> Limit: 20 row(s)  (cost=450 rows=20) (actual time=0.122..0.124 rows=20 loops=1)\n    -> Index range scan on ledger using base over (account_id = 4 AND '2026-01-01 00:00:00' <= created_at) (reverse), with index condition: ((ledger.account_id = 4) and (ledger.created_at >= TIMESTAMP'2026-01-01 00:00:00'))  (cost=450 rows=1000) (actual time=0.122..0.123 rows=20 loops=1)\n",
+  "plan": {
+   "query_block": {
+    "select_id": 1,
+    "cost_info": {
+     "query_cost": "450.26"
+    },
+    "ordering_operation": {
+     "using_filesort": false,
+     "table": {
+      "table_name": "ledger",
+      "access_type": "range",
+      "possible_keys": [
+       "base"
+      ],
+      "key": "base",
+      "used_key_parts": [
+       "account_id",
+       "created_at"
+      ],
+      "key_length": "15",
+      "rows_examined_per_scan": 1000,
+      "rows_produced_per_join": 1000,
+      "filtered": "100.00",
+      "index_condition": "((`skewlab`.`ledger`.`account_id` = 4) and (`skewlab`.`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+      "backward_index_scan": true,
+      "cost_info": {
+       "read_cost": "350.26",
+       "eval_cost": "100.00",
+       "prefix_cost": "450.26",
+       "data_read_per_join": "218K"
+      },
+      "used_columns": [
+       "ledger_id",
+       "account_id",
+       "delta",
+       "created_at"
+      ]
+     }
+    }
+   }
+  }
+ }
+]

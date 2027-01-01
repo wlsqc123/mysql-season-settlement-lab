@@ -1,0 +1,4056 @@
+{
+ "base_only-1": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(1, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": false,
+            "cause": "not_applicable"
+           }
+          ],
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            }
+           ]
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "rows_to_scan": 198865,
+            "filtering_effect": [],
+            "final_filtering_effect": 0.485666,
+            "access_type": "scan",
+            "resulting_rows": 96582,
+            "cost": 20215.2,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 96582,
+         "cost_for_plan": 20215.2,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 96582,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": true
+              }
+             ]
+            },
+            "chosen_range_access_summary": {
+             "range_access_plan": {
+              "type": "range_scan",
+              "index": "base",
+              "rows": 96582,
+              "ranges": [
+               "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+              ]
+             },
+             "rows_for_plan": 96582,
+             "cost_for_plan": 33804,
+             "chosen": true
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": false
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`",
+         "pushed_index_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "table_condition_attached": null
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ },
+ "base_only-3": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(3, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": false,
+            "cause": "not_applicable"
+           }
+          ],
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            }
+           ]
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "rows_to_scan": 198865,
+            "filtering_effect": [],
+            "final_filtering_effect": 0.485666,
+            "access_type": "scan",
+            "resulting_rows": 96582,
+            "cost": 20215.2,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 96582,
+         "cost_for_plan": 20215.2,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 96582,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": true
+              }
+             ]
+            },
+            "chosen_range_access_summary": {
+             "range_access_plan": {
+              "type": "range_scan",
+              "index": "base",
+              "rows": 96582,
+              "ranges": [
+               "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+              ]
+             },
+             "rows_for_plan": 96582,
+             "cost_for_plan": 33804,
+             "chosen": true
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": false
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`",
+         "pushed_index_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "table_condition_attached": null
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ },
+ "both-1": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(1, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        },
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "delta",
+             "created_at",
+             "ledger_id"
+            ]
+           }
+          ],
+          "best_covering_index_scan": {
+           "index": "idx_eq",
+           "cost": 20855.9,
+           "chosen": false,
+           "cause": "cost"
+          },
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            },
+            {
+             "index": "idx_eq",
+             "tree_travel_cost": 0.9,
+             "num_groups": 53,
+             "rows": 33140,
+             "cost": 5228.78
+            }
+           ]
+          },
+          "best_skip_scan_summary": {
+           "type": "skip_scan",
+           "index": "idx_eq",
+           "key_parts_used_for_access": [
+            "account_id",
+            "delta",
+            "created_at"
+           ],
+           "prefix ranges": [
+            "account_id = 1"
+           ],
+           "range": [
+            "'2026-01-01 00:00:00' <= created_at"
+           ],
+           "chosen": true
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            },
+            {
+             "index": "idx_eq",
+             "ranges": [
+              "account_id = 1"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": true,
+             "in_memory": 0.00228311,
+             "rows": 99432,
+             "cost": 10428.4,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          },
+          "chosen_range_access_summary": {
+           "range_access_plan": {
+            "type": "skip_scan",
+            "index": "idx_eq",
+            "key_parts_used_for_access": [
+             "account_id",
+             "delta",
+             "created_at"
+            ],
+            "prefix ranges": [
+             "account_id = 1"
+            ],
+            "range": [
+             "'2026-01-01 00:00:00' <= created_at"
+            ]
+           },
+           "rows_for_plan": 33140,
+           "cost_for_plan": 5228.78,
+           "chosen": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "access_type": "ref",
+            "index": "idx_eq",
+            "rows": 99432,
+            "cost": 10428.4,
+            "chosen": true
+           },
+           {
+            "rows_to_scan": 33140,
+            "filtering_effect": [],
+            "final_filtering_effect": 1,
+            "access_type": "range",
+            "range_details": {
+             "used_index": "index_for_skip_scan(idx_eq)"
+            },
+            "resulting_rows": 33140,
+            "cost": 8542.78,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 33140,
+         "cost_for_plan": 8542.78,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 33140,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [
+         {
+          "rows_estimation": {
+           "table": "`ledger`",
+           "index": "base",
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": true,
+         "access_type": "index"
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`"
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ },
+ "both-3": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(3, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        },
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "delta",
+             "created_at",
+             "ledger_id"
+            ]
+           }
+          ],
+          "best_covering_index_scan": {
+           "index": "idx_eq",
+           "cost": 20855.9,
+           "chosen": false,
+           "cause": "cost"
+          },
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            },
+            {
+             "index": "idx_eq",
+             "tree_travel_cost": 0.9,
+             "num_groups": 50,
+             "rows": 31236,
+             "cost": 4928.5
+            }
+           ]
+          },
+          "best_skip_scan_summary": {
+           "type": "skip_scan",
+           "index": "idx_eq",
+           "key_parts_used_for_access": [
+            "account_id",
+            "delta",
+            "created_at"
+           ],
+           "prefix ranges": [
+            "account_id = 3"
+           ],
+           "range": [
+            "'2026-01-01 00:00:00' <= created_at"
+           ],
+           "chosen": true
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            },
+            {
+             "index": "idx_eq",
+             "ranges": [
+              "account_id = 3"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": true,
+             "in_memory": 0.00228311,
+             "rows": 93718,
+             "cost": 9829.18,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          },
+          "chosen_range_access_summary": {
+           "range_access_plan": {
+            "type": "skip_scan",
+            "index": "idx_eq",
+            "key_parts_used_for_access": [
+             "account_id",
+             "delta",
+             "created_at"
+            ],
+            "prefix ranges": [
+             "account_id = 3"
+            ],
+            "range": [
+             "'2026-01-01 00:00:00' <= created_at"
+            ]
+           },
+           "rows_for_plan": 31236,
+           "cost_for_plan": 4928.5,
+           "chosen": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "access_type": "ref",
+            "index": "idx_eq",
+            "rows": 93718,
+            "cost": 9829.17,
+            "chosen": true
+           },
+           {
+            "rows_to_scan": 31236,
+            "filtering_effect": [],
+            "final_filtering_effect": 1,
+            "access_type": "range",
+            "range_details": {
+             "used_index": "index_for_skip_scan(idx_eq)"
+            },
+            "resulting_rows": 31236,
+            "cost": 8052.1,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 31236,
+         "cost_for_plan": 8052.1,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 31236,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [
+         {
+          "rows_estimation": {
+           "table": "`ledger`",
+           "index": "base",
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": true,
+         "access_type": "index"
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`"
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ },
+ "order_off-1": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(1, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        },
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "delta",
+             "created_at",
+             "ledger_id"
+            ]
+           }
+          ],
+          "best_covering_index_scan": {
+           "index": "idx_eq",
+           "cost": 20855.9,
+           "chosen": false,
+           "cause": "cost"
+          },
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            },
+            {
+             "index": "idx_eq",
+             "tree_travel_cost": 0.9,
+             "num_groups": 53,
+             "rows": 33140,
+             "cost": 5228.78
+            }
+           ]
+          },
+          "best_skip_scan_summary": {
+           "type": "skip_scan",
+           "index": "idx_eq",
+           "key_parts_used_for_access": [
+            "account_id",
+            "delta",
+            "created_at"
+           ],
+           "prefix ranges": [
+            "account_id = 1"
+           ],
+           "range": [
+            "'2026-01-01 00:00:00' <= created_at"
+           ],
+           "chosen": true
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            },
+            {
+             "index": "idx_eq",
+             "ranges": [
+              "account_id = 1"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": true,
+             "in_memory": 0.00228311,
+             "rows": 99432,
+             "cost": 10428.4,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          },
+          "chosen_range_access_summary": {
+           "range_access_plan": {
+            "type": "skip_scan",
+            "index": "idx_eq",
+            "key_parts_used_for_access": [
+             "account_id",
+             "delta",
+             "created_at"
+            ],
+            "prefix ranges": [
+             "account_id = 1"
+            ],
+            "range": [
+             "'2026-01-01 00:00:00' <= created_at"
+            ]
+           },
+           "rows_for_plan": 33140,
+           "cost_for_plan": 5228.78,
+           "chosen": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "access_type": "ref",
+            "index": "idx_eq",
+            "rows": 99432,
+            "cost": 10428.4,
+            "chosen": true
+           },
+           {
+            "rows_to_scan": 33140,
+            "filtering_effect": [],
+            "final_filtering_effect": 1,
+            "access_type": "range",
+            "range_details": {
+             "used_index": "index_for_skip_scan(idx_eq)"
+            },
+            "resulting_rows": 33140,
+            "cost": 8542.78,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 33140,
+         "cost_for_plan": 8542.78,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 33140,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "delta",
+               "created_at",
+               "ledger_id"
+              ]
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "not_group_by_or_distinct"
+            },
+            "skip_scan_range": {
+             "potential_skip_scan_indexes": [
+              {
+               "index": "base",
+               "usable": false,
+               "cause": "query_references_nonkey_column"
+              },
+              {
+               "index": "idx_eq",
+               "tree_travel_cost": 0.9,
+               "num_groups": 53,
+               "rows": 33140,
+               "cost": 5228.78
+              }
+             ]
+            },
+            "best_skip_scan_summary": {
+             "type": "skip_scan",
+             "index": "idx_eq",
+             "key_parts_used_for_access": [
+              "account_id",
+              "delta",
+              "created_at"
+             ],
+             "prefix ranges": [
+              "account_id = 1"
+             ],
+             "range": [
+              "'2026-01-01 00:00:00' <= created_at"
+             ],
+             "chosen": true
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              },
+              {
+               "index": "idx_eq",
+               "ranges": [
+                "account_id = 1"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": true,
+               "in_memory": 0.00228311,
+               "rows": 99432,
+               "cost": 10428.4,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ],
+             "analyzing_roworder_intersect": {
+              "usable": false,
+              "cause": "too_few_roworder_scans"
+             }
+            },
+            "chosen_range_access_summary": {
+             "range_access_plan": {
+              "type": "skip_scan",
+              "index": "idx_eq",
+              "key_parts_used_for_access": [
+               "account_id",
+               "delta",
+               "created_at"
+              ],
+              "prefix ranges": [
+               "account_id = 1"
+              ],
+              "range": [
+               "'2026-01-01 00:00:00' <= created_at"
+              ]
+             },
+             "rows_for_plan": 33140,
+             "cost_for_plan": 5228.78,
+             "chosen": true
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": false,
+         "order_direction": "undefined",
+         "index": "idx_eq",
+         "plan_changed": false
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`"
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": [
+        {
+         "adding_sort_to_table": "ledger"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": [
+      {
+       "sorting_table": "ledger",
+       "filesort_information": [
+        {
+         "direction": "desc",
+         "expression": "`ledger`.`created_at`"
+        },
+        {
+         "direction": "desc",
+         "expression": "`ledger`.`ledger_id`"
+        }
+       ],
+       "filesort_priority_queue_optimization": {
+        "limit": 20,
+        "chosen": true
+       },
+       "filesort_execution": [],
+       "filesort_summary": {
+        "memory_available": 262144,
+        "key_size": 17,
+        "row_size": 47,
+        "max_rows_per_buffer": 21,
+        "num_rows_estimate": 33140,
+        "num_rows_found": 50000,
+        "num_initial_chunks_spilled_to_disk": 0,
+        "peak_memory_used": 1155,
+        "sort_algorithm": "std::sort",
+        "unpacked_addon_fields": "using_priority_queue",
+        "sort_mode": "<fixed_sort_key, additional_fields>"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "order_off-3": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(3, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        },
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "delta",
+             "created_at",
+             "ledger_id"
+            ]
+           }
+          ],
+          "best_covering_index_scan": {
+           "index": "idx_eq",
+           "cost": 20855.9,
+           "chosen": false,
+           "cause": "cost"
+          },
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            },
+            {
+             "index": "idx_eq",
+             "tree_travel_cost": 0.9,
+             "num_groups": 50,
+             "rows": 31236,
+             "cost": 4928.5
+            }
+           ]
+          },
+          "best_skip_scan_summary": {
+           "type": "skip_scan",
+           "index": "idx_eq",
+           "key_parts_used_for_access": [
+            "account_id",
+            "delta",
+            "created_at"
+           ],
+           "prefix ranges": [
+            "account_id = 3"
+           ],
+           "range": [
+            "'2026-01-01 00:00:00' <= created_at"
+           ],
+           "chosen": true
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            },
+            {
+             "index": "idx_eq",
+             "ranges": [
+              "account_id = 3"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": true,
+             "in_memory": 0.00228311,
+             "rows": 93718,
+             "cost": 9829.18,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          },
+          "chosen_range_access_summary": {
+           "range_access_plan": {
+            "type": "skip_scan",
+            "index": "idx_eq",
+            "key_parts_used_for_access": [
+             "account_id",
+             "delta",
+             "created_at"
+            ],
+            "prefix ranges": [
+             "account_id = 3"
+            ],
+            "range": [
+             "'2026-01-01 00:00:00' <= created_at"
+            ]
+           },
+           "rows_for_plan": 31236,
+           "cost_for_plan": 4928.5,
+           "chosen": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "access_type": "ref",
+            "index": "idx_eq",
+            "rows": 93718,
+            "cost": 9829.17,
+            "chosen": true
+           },
+           {
+            "rows_to_scan": 31236,
+            "filtering_effect": [],
+            "final_filtering_effect": 1,
+            "access_type": "range",
+            "range_details": {
+             "used_index": "index_for_skip_scan(idx_eq)"
+            },
+            "resulting_rows": 31236,
+            "cost": 8052.1,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 31236,
+         "cost_for_plan": 8052.1,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 31236,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "delta",
+               "created_at",
+               "ledger_id"
+              ]
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "not_group_by_or_distinct"
+            },
+            "skip_scan_range": {
+             "potential_skip_scan_indexes": [
+              {
+               "index": "base",
+               "usable": false,
+               "cause": "query_references_nonkey_column"
+              },
+              {
+               "index": "idx_eq",
+               "tree_travel_cost": 0.9,
+               "num_groups": 50,
+               "rows": 31236,
+               "cost": 4928.5
+              }
+             ]
+            },
+            "best_skip_scan_summary": {
+             "type": "skip_scan",
+             "index": "idx_eq",
+             "key_parts_used_for_access": [
+              "account_id",
+              "delta",
+              "created_at"
+             ],
+             "prefix ranges": [
+              "account_id = 3"
+             ],
+             "range": [
+              "'2026-01-01 00:00:00' <= created_at"
+             ],
+             "chosen": true
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              },
+              {
+               "index": "idx_eq",
+               "ranges": [
+                "account_id = 3"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": true,
+               "in_memory": 0.00228311,
+               "rows": 93718,
+               "cost": 9829.18,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ],
+             "analyzing_roworder_intersect": {
+              "usable": false,
+              "cause": "too_few_roworder_scans"
+             }
+            },
+            "chosen_range_access_summary": {
+             "range_access_plan": {
+              "type": "skip_scan",
+              "index": "idx_eq",
+              "key_parts_used_for_access": [
+               "account_id",
+               "delta",
+               "created_at"
+              ],
+              "prefix ranges": [
+               "account_id = 3"
+              ],
+              "range": [
+               "'2026-01-01 00:00:00' <= created_at"
+              ]
+             },
+             "rows_for_plan": 31236,
+             "cost_for_plan": 4928.5,
+             "chosen": true
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": false,
+         "order_direction": "undefined",
+         "index": "idx_eq",
+         "plan_changed": false
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`"
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": [
+        {
+         "adding_sort_to_table": "ledger"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": [
+      {
+       "sorting_table": "ledger",
+       "filesort_information": [
+        {
+         "direction": "desc",
+         "expression": "`ledger`.`created_at`"
+        },
+        {
+         "direction": "desc",
+         "expression": "`ledger`.`ledger_id`"
+        }
+       ],
+       "filesort_priority_queue_optimization": {
+        "limit": 20,
+        "chosen": true
+       },
+       "filesort_execution": [],
+       "filesort_summary": {
+        "memory_available": 262144,
+        "key_size": 17,
+        "row_size": 47,
+        "max_rows_per_buffer": 21,
+        "num_rows_estimate": 31236,
+        "num_rows_found": 50000,
+        "num_initial_chunks_spilled_to_disk": 0,
+        "peak_memory_used": 1155,
+        "sort_algorithm": "std::sort",
+        "unpacked_addon_fields": "using_priority_queue",
+        "sort_mode": "<fixed_sort_key, additional_fields>"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "restored-1": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(1, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        },
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "delta",
+             "created_at",
+             "ledger_id"
+            ]
+           }
+          ],
+          "best_covering_index_scan": {
+           "index": "idx_eq",
+           "cost": 20855.9,
+           "chosen": false,
+           "cause": "cost"
+          },
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            },
+            {
+             "index": "idx_eq",
+             "tree_travel_cost": 0.9,
+             "num_groups": 53,
+             "rows": 33140,
+             "cost": 5228.78
+            }
+           ]
+          },
+          "best_skip_scan_summary": {
+           "type": "skip_scan",
+           "index": "idx_eq",
+           "key_parts_used_for_access": [
+            "account_id",
+            "delta",
+            "created_at"
+           ],
+           "prefix ranges": [
+            "account_id = 1"
+           ],
+           "range": [
+            "'2026-01-01 00:00:00' <= created_at"
+           ],
+           "chosen": true
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            },
+            {
+             "index": "idx_eq",
+             "ranges": [
+              "account_id = 1"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": true,
+             "in_memory": 0.00228311,
+             "rows": 99432,
+             "cost": 10428.4,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          },
+          "chosen_range_access_summary": {
+           "range_access_plan": {
+            "type": "skip_scan",
+            "index": "idx_eq",
+            "key_parts_used_for_access": [
+             "account_id",
+             "delta",
+             "created_at"
+            ],
+            "prefix ranges": [
+             "account_id = 1"
+            ],
+            "range": [
+             "'2026-01-01 00:00:00' <= created_at"
+            ]
+           },
+           "rows_for_plan": 33140,
+           "cost_for_plan": 5228.78,
+           "chosen": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "access_type": "ref",
+            "index": "idx_eq",
+            "rows": 99432,
+            "cost": 10428.4,
+            "chosen": true
+           },
+           {
+            "rows_to_scan": 33140,
+            "filtering_effect": [],
+            "final_filtering_effect": 1,
+            "access_type": "range",
+            "range_details": {
+             "used_index": "index_for_skip_scan(idx_eq)"
+            },
+            "resulting_rows": 33140,
+            "cost": 8542.78,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 33140,
+         "cost_for_plan": 8542.78,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 33140,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [
+         {
+          "rows_estimation": {
+           "table": "`ledger`",
+           "index": "base",
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": true,
+         "access_type": "index"
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`"
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ },
+ "restored-3": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(3, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        },
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "delta",
+             "created_at",
+             "ledger_id"
+            ]
+           }
+          ],
+          "best_covering_index_scan": {
+           "index": "idx_eq",
+           "cost": 20855.9,
+           "chosen": false,
+           "cause": "cost"
+          },
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            },
+            {
+             "index": "idx_eq",
+             "tree_travel_cost": 0.9,
+             "num_groups": 50,
+             "rows": 31236,
+             "cost": 4928.5
+            }
+           ]
+          },
+          "best_skip_scan_summary": {
+           "type": "skip_scan",
+           "index": "idx_eq",
+           "key_parts_used_for_access": [
+            "account_id",
+            "delta",
+            "created_at"
+           ],
+           "prefix ranges": [
+            "account_id = 3"
+           ],
+           "range": [
+            "'2026-01-01 00:00:00' <= created_at"
+           ],
+           "chosen": true
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            },
+            {
+             "index": "idx_eq",
+             "ranges": [
+              "account_id = 3"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": true,
+             "in_memory": 0.00228311,
+             "rows": 93718,
+             "cost": 9829.18,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          },
+          "chosen_range_access_summary": {
+           "range_access_plan": {
+            "type": "skip_scan",
+            "index": "idx_eq",
+            "key_parts_used_for_access": [
+             "account_id",
+             "delta",
+             "created_at"
+            ],
+            "prefix ranges": [
+             "account_id = 3"
+            ],
+            "range": [
+             "'2026-01-01 00:00:00' <= created_at"
+            ]
+           },
+           "rows_for_plan": 31236,
+           "cost_for_plan": 4928.5,
+           "chosen": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "access_type": "ref",
+            "index": "idx_eq",
+            "rows": 93718,
+            "cost": 9829.17,
+            "chosen": true
+           },
+           {
+            "rows_to_scan": 31236,
+            "filtering_effect": [],
+            "final_filtering_effect": 1,
+            "access_type": "range",
+            "range_details": {
+             "used_index": "index_for_skip_scan(idx_eq)"
+            },
+            "resulting_rows": 31236,
+            "cost": 8052.1,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 31236,
+         "cost_for_plan": 8052.1,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 31236,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [
+         {
+          "rows_estimation": {
+           "table": "`ledger`",
+           "index": "base",
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "best_covering_index_scan": {
+             "index": "idx_eq",
+             "cost": 20855.9,
+             "chosen": true
+            },
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": false,
+               "cause": "cost"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": true,
+         "access_type": "index"
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`"
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ },
+ "rollback-1": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(1, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(1, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "1",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": false,
+            "cause": "not_applicable"
+           }
+          ],
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            }
+           ]
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "rows_to_scan": 198865,
+            "filtering_effect": [],
+            "final_filtering_effect": 0.485666,
+            "access_type": "scan",
+            "resulting_rows": 96582,
+            "cost": 20215.2,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 96582,
+         "cost_for_plan": 20215.2,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 96582,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": true
+              }
+             ]
+            },
+            "chosen_range_access_summary": {
+             "range_access_plan": {
+              "type": "range_scan",
+              "index": "base",
+              "rows": 96582,
+              "ranges": [
+               "account_id = 1 AND '2026-01-01 00:00:00' <= created_at"
+              ]
+             },
+             "rows_for_plan": 96582,
+             "cost_for_plan": 33804,
+             "chosen": true
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": false
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`",
+         "pushed_index_condition": "((`ledger`.`account_id` = 1) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "table_condition_attached": null
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ },
+ "rollback-3": {
+  "steps": [
+   {
+    "join_preparation": {
+     "select#": 1,
+     "steps": [
+      {
+       "expanded_query": "/* select#1 */ select `ledger`.`ledger_id` AS `ledger_id`,`ledger`.`delta` AS `delta` from `ledger` where ((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01')) order by `ledger`.`created_at` desc,`ledger`.`ledger_id` desc limit 20"
+      }
+     ]
+    }
+   },
+   {
+    "join_optimization": {
+     "select#": 1,
+     "steps": [
+      {
+       "condition_processing": {
+        "condition": "WHERE",
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= '2026-01-01'))",
+        "steps": [
+         {
+          "transformation": "equality_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "constant_propagation",
+          "resulting_condition": "((`ledger`.`created_at` >= '2026-01-01') and multiple equal(3, `ledger`.`account_id`))"
+         },
+         {
+          "transformation": "trivial_condition_removal",
+          "resulting_condition": "((`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00') and multiple equal(3, `ledger`.`account_id`))"
+         }
+        ]
+       }
+      },
+      {
+       "substitute_generated_columns": {}
+      },
+      {
+       "table_dependencies": [
+        {
+         "table": "`ledger`",
+         "row_may_be_null": false,
+         "map_bit": 0,
+         "depends_on_map_bits": []
+        }
+       ]
+      },
+      {
+       "ref_optimizer_key_uses": [
+        {
+         "table": "`ledger`",
+         "field": "account_id",
+         "equals": "3",
+         "null_rejecting": true
+        }
+       ]
+      },
+      {
+       "rows_estimation": [
+        {
+         "table": "`ledger`",
+         "range_analysis": {
+          "table_scan": {
+           "rows": 198865,
+           "cost": 20217.3
+          },
+          "potential_range_indexes": [
+           {
+            "index": "PRIMARY",
+            "usable": false,
+            "cause": "not_applicable"
+           },
+           {
+            "index": "base",
+            "usable": true,
+            "key_parts": [
+             "account_id",
+             "created_at",
+             "ledger_id"
+            ]
+           },
+           {
+            "index": "idx_eq",
+            "usable": false,
+            "cause": "not_applicable"
+           }
+          ],
+          "setup_range_conditions": [],
+          "group_index_skip_scan": {
+           "chosen": false,
+           "cause": "not_group_by_or_distinct"
+          },
+          "skip_scan_range": {
+           "potential_skip_scan_indexes": [
+            {
+             "index": "base",
+             "usable": false,
+             "cause": "query_references_nonkey_column"
+            }
+           ]
+          },
+          "analyzing_range_alternatives": {
+           "range_scan_alternatives": [
+            {
+             "index": "base",
+             "ranges": [
+              "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+             ],
+             "index_dives_for_eq_ranges": true,
+             "rowid_ordered": false,
+             "using_mrr": false,
+             "index_only": false,
+             "in_memory": 1,
+             "rows": 96582,
+             "cost": 33804,
+             "chosen": false,
+             "cause": "cost"
+            }
+           ],
+           "analyzing_roworder_intersect": {
+            "usable": false,
+            "cause": "too_few_roworder_scans"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "considered_execution_plans": [
+        {
+         "plan_prefix": [],
+         "table": "`ledger`",
+         "best_access_path": {
+          "considered_access_paths": [
+           {
+            "access_type": "ref",
+            "index": "base",
+            "chosen": false,
+            "cause": "range_uses_more_keyparts"
+           },
+           {
+            "rows_to_scan": 198865,
+            "filtering_effect": [],
+            "final_filtering_effect": 0.485666,
+            "access_type": "scan",
+            "resulting_rows": 96582,
+            "cost": 20215.2,
+            "chosen": true
+           }
+          ]
+         },
+         "condition_filtering_pct": 100,
+         "rows_for_plan": 96582,
+         "cost_for_plan": 20215.2,
+         "chosen": true
+        }
+       ]
+      },
+      {
+       "attaching_conditions_to_tables": {
+        "original_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+        "attached_conditions_computation": [
+         {
+          "table": "`ledger`",
+          "rechecking_index_usage": {
+           "recheck_reason": "low_limit",
+           "limit": 20,
+           "row_estimate": 96582,
+           "range_analysis": {
+            "table_scan": {
+             "rows": 198865,
+             "cost": 69604.8
+            },
+            "potential_range_indexes": [
+             {
+              "index": "PRIMARY",
+              "usable": false,
+              "cause": "not_applicable"
+             },
+             {
+              "index": "base",
+              "usable": true,
+              "key_parts": [
+               "account_id",
+               "created_at",
+               "ledger_id"
+              ]
+             },
+             {
+              "index": "idx_eq",
+              "usable": false,
+              "cause": "not_applicable"
+             }
+            ],
+            "setup_range_conditions": [],
+            "group_index_skip_scan": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "skip_scan_range": {
+             "chosen": false,
+             "cause": "cannot_do_reverse_ordering"
+            },
+            "analyzing_range_alternatives": {
+             "range_scan_alternatives": [
+              {
+               "index": "base",
+               "ranges": [
+                "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+               ],
+               "index_dives_for_eq_ranges": true,
+               "rowid_ordered": false,
+               "using_mrr": false,
+               "index_only": false,
+               "in_memory": 1,
+               "rows": 96582,
+               "cost": 33804,
+               "chosen": true
+              }
+             ]
+            },
+            "chosen_range_access_summary": {
+             "range_access_plan": {
+              "type": "range_scan",
+              "index": "base",
+              "rows": 96582,
+              "ranges": [
+               "account_id = 3 AND '2026-01-01 00:00:00' <= created_at"
+              ]
+             },
+             "rows_for_plan": 96582,
+             "cost_for_plan": 33804,
+             "chosen": true
+            }
+           }
+          }
+         }
+        ],
+        "attached_conditions_summary": [
+         {
+          "table": "`ledger`",
+          "attached": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+         }
+        ]
+       }
+      },
+      {
+       "optimizing_distinct_group_by_order_by": {
+        "simplifying_order_by": {
+         "original_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc",
+         "items": [
+          {
+           "item": "`ledger`.`created_at`"
+          },
+          {
+           "item": "`ledger`.`ledger_id`"
+          }
+         ],
+         "resulting_clause_is_simple": true,
+         "resulting_clause": "`ledger`.`created_at` desc,`ledger`.`ledger_id` desc"
+        }
+       }
+      },
+      {
+       "reconsidering_access_paths_for_index_ordering": {
+        "clause": "ORDER BY",
+        "steps": [],
+        "index_order_summary": {
+         "table": "`ledger`",
+         "index_provides_order": true,
+         "order_direction": "desc",
+         "index": "base",
+         "plan_changed": false
+        }
+       }
+      },
+      {
+       "finalizing_table_conditions": [
+        {
+         "table": "`ledger`",
+         "original_table_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "final_table_condition   ": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))"
+        }
+       ]
+      },
+      {
+       "refine_plan": [
+        {
+         "table": "`ledger`",
+         "pushed_index_condition": "((`ledger`.`account_id` = 3) and (`ledger`.`created_at` >= TIMESTAMP'2026-01-01 00:00:00'))",
+         "table_condition_attached": null
+        }
+       ]
+      },
+      {
+       "considering_tmp_tables": []
+      }
+     ]
+    }
+   },
+   {
+    "join_execution": {
+     "select#": 1,
+     "steps": []
+    }
+   }
+  ]
+ }
+}
