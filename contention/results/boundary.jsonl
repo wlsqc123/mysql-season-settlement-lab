@@ -1,0 +1,7 @@
+{"mysql":"8.4.13","settings":"REPEATABLE-READ/8/1/1/536870912","type":"env"}
+{"active_after_handler":"0","active_after_raw":"1","external_rows":"0","handler_error":1205,"own_rows":"1","raw_error":1205,"replays":["REPLAYED","REPLAYED"],"round":1,"type":"boundary"}
+{"balances":[11,12,0,0],"case":"boundary-1-","n":2,"sha256":"8bca3f2f46bc4f65f0972ff0df2f0cebbc9a35b4100064c1d945ac42ebd5ce70","type":"audit"}
+{"active_after_handler":"0","active_after_raw":"1","external_rows":"0","handler_error":1205,"own_rows":"1","raw_error":1205,"replays":["REPLAYED","REPLAYED"],"round":2,"type":"boundary"}
+{"balances":[22,24,0,0],"case":"boundary-2-","n":4,"sha256":"50083bb9d2fc41da2017dbdec014dcf70a262a767513550f2e134d6327fd3273","type":"audit"}
+{"active_after_handler":"0","active_after_raw":"1","external_rows":"0","handler_error":1205,"own_rows":"1","raw_error":1205,"replays":["REPLAYED","REPLAYED"],"round":3,"type":"boundary"}
+{"balances":[33,36,0,0],"case":"boundary-3-","n":6,"sha256":"51189165c104ad48f06898eab86e5fbe67b9ba51f83a4c39c510dbf2112bd60c","type":"audit"}
