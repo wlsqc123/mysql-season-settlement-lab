@@ -6,6 +6,10 @@
 
 [장애 18회](results/faults.csv) · [MySQL 실행별 결과](results/mysql.csv) · [요청 지연 분포](results/latency.csv) · [격리 수준과 잠금](results/visibility-locks.jsonl) · [실행 순서](#실행-순서)
 
+## 정산 중 COMMIT 지연 추적
+
+[요청별 대기와 동기화 설정 비교](commitlab/README.md) · 기본 설정에서 배경 저장 중 50ms를 넘긴 일반 쓰기 COMMIT 13건 중 9건에서 그룹 커밋 완료 대기를 확인했다. 기존 99회와 별도로 단일 서버에서 32회 실행했다.
+
 ## InnoDB 지급 경합과 데드락
 
 [잠금 순서와 재시도 검증](contention/README.md) · 두 계정에 지급하는 순서를 통일한 조건에서 데드락은 관측되지 않았고 p95는 낮아졌지만 p50은 높아졌다. 외래 키 잠금과 1205·1213의 롤백 범위를 따로 확인했다.
